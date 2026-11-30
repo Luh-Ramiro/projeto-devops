@@ -6,17 +6,41 @@ GET http://localhost:8080/produtos
 POST http://localhost:8080/produtos
 Content-Type: application/json
 
+{
+  "codigo": "PROD001",
+  "nome": "ACUCAR DE COCO",
+  "categoria": "Mercearia",
+  "unidade": "un"
+}
+
+
 ### Criar produto PROD006 (POST)
 POST http://localhost:8080/produtos
 Content-Type: application/json
 
 {
-  "codigo": "PROD006",
-  "nome": "Café Expresso",
+  "codigo": "PROD013",
+  "nome": "ACUCAR DE COCO",
   "categoria": "Bebidas",
   "unidade": "un",
   "precoCompra": 5.00,
   "precoVenda": 12.00,
+  "estoqueAtual": 8,
+  "estoqueMinimo": 0,
+  "status": "ATIVO"
+}
+
+### Criar produto PROD006 (POST)
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "codigo": "PROD013",
+  "nome": "ACUCAR DE COCO",
+  "categoria": "Bebidas",
+  "unidade": "un",
+  "precoCompra": 4.00,
+  "precoVenda": 13.00,
   "estoqueAtual": 8,
   "estoqueMinimo": 0,
   "status": "ATIVO"
@@ -41,23 +65,34 @@ Content-Type: application/json
 GET http://localhost:8080/fornecedores
 
 
+
 ### Criar um fornecedor (POST)
 POST http://localhost:8080/fornecedores
 Content-Type: application/json
 
 {
-  "nome": "Fornecedor Teste",
+  "nome": "Fornecedor 1",
+  "cnpj": "12.345.678/0001-88",
+  "contato": "contato@fornecedor1.com"
+}
+
+### Criar um fornecedor (POST)
+POST http://localhost:8080/fornecedores
+Content-Type: application/json
+
+{
+  "nome": "Fornecedor 2",
   "cnpj": "12.345.678/0001-90",
-  "contato": "contato@fornecedor.com"
+  "contato": "contato@fornecedor2.com"
 }
 
 
 ### Consultar produto por ID
-GET http://localhost:8080/produtos/2
+GET http://localhost:8080/produtos/1
 
 
 ### Atualizar produto existente (por ID)
-PUT http://localhost:8080/produtos/2
+PUT http://localhost:8080/produtos/1
 Content-Type: application/json
 
 {
@@ -77,6 +112,14 @@ Content-Type: application/json
 GET http://localhost:8080/precos
 
 
+### Comparativo geral de preços (menor para o maior)
+GET http://localhost:8080/precos/comparativo
+
+
+### Comparativo de preços por produto (ID = 1)
+GET http://localhost:8080/precos/comparativo/1
+
+
 ### Criar um vínculo de preço/fornecedor (POST)
 POST http://localhost:8080/precos
 Content-Type: application/json
@@ -86,16 +129,29 @@ Content-Type: application/json
     "id": 1
   },
   "produto": {
-    "id": 2
+    "id": 1
   },
   "precoUnitario": 10.50
 }
 
 
+### Criar segundo vínculo de preço/fornecedor para comparar (POST)
+POST http://localhost:8080/precos
+Content-Type: application/json
+
+{
+  "fornecedor": {
+    "id": 2
+  },
+  "produto": {
+    "id": 1
+  },
+  "precoUnitario": 9.20
+}
+
+
 ### Testar Upload de PDF - Fornecedor 1
-POST http://localhost:8080/api/pdf/upload?fornecedorId=8
-### Testar Upload de PDF - Fornecedor 1
-POST http://localhost:8080/api/pdf/upload
+POST http://localhost:8080/api/pdf/upload?fornecedorId=1
 Content-Type: multipart/form-data; boundary=boundary
 
 --boundary
@@ -115,24 +171,4 @@ Content-Disposition: form-data; name="file"; filename="Fornecedor_2.pdf"
 Content-Type: application/pdf
 
 < ./main/resources/Fornecedor_2.pdf
-< ./main/resources/Fornecedor_1.pdf
---boundary
-Content-Disposition: form-data; name="fornecedorId"
-
-1
---boundary--
-
-### Testar Upload de PDF - Fornecedor 2
-POST http://localhost:8080/api/pdf/upload
-Content-Type: multipart/form-data; boundary=boundary
-
---boundary
-Content-Disposition: form-data; name="file"; filename="Fornecedor_2.pdf"
-Content-Type: application/pdf
-
-< ./main/resources/Fornecedor_2.pdf
---boundary
-Content-Disposition: form-data; name="fornecedorId"
-
-2
 --boundary--
