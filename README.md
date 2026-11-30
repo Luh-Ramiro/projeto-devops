@@ -29,7 +29,7 @@ Este sistema transforma esses PDFs em dados estruturados e rastreáveis, mantém
 | Pipeline de CI (GitHub Actions) | Concluído |
 | Aplicação conteinerizada (`Dockerfile`) | Concluído |
 | Logs de importação | Concluído |
-
+| Análise estática de código (SonarQube Cloud) | Concluído |
 ---
 
 🛠️ **Tecnologias**
@@ -189,9 +189,17 @@ Para executar os testes automatizados:
 
 ---
 
+---
+
 ⚙️ **Pipeline de CI**
 
 Implementado workflow do GitHub Actions acionado por `push` e `Pull Request`, com etapas de build e testes. Falhas nos testes reprovam a pipeline.
+
+---
+
+🔍 **Qualidade de código (SonarQube Cloud)**
+
+O projeto conta com análise estática contínua via **SonarQube Cloud**, acompanhando o *Quality Gate* e avaliando pontos como *bugs*, vulnerabilidades de segurança e manutenibilidade (*code smells*) nas alterações do código.
 
 ---
 
